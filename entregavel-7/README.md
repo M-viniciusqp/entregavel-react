@@ -1,34 +1,31 @@
-# Entregável 7 - RoboWiki (entrega parcial do projeto final)
+# Entregável 7 - RoboWiki
 
-Site para pesquisar temas de robótica, feito com React, React Router e Tailwind CSS. Os dados vêm da API pública da Wikipédia.
+Essa é a entrega parcial do meu projeto final. É um site onde dá para pesquisar assuntos de robótica e ler um resumo de cada um. Usei React, React Router e Tailwind, e os dados vêm da API da Wikipédia.
 
-## Escopo
+## O que pretendo fazer no projeto
 
-- Home com temas em destaque
-- Pesquisa de artigos (a busca fica na URL, ex: `/pesquisa?q=arduino`)
-- Página Sobre
-- Tema claro/escuro salvo no navegador
+- Página inicial com alguns temas em destaque
+- Página de pesquisa (o termo buscado fica na URL, tipo `/pesquisa?q=arduino`)
+- Página sobre
+- Tema claro e escuro
 
-## Estrutura de pastas
+## Pastas
 
-```
-src/
-├── components/   Button, Card, Input, NavBar, Footer, Layout, ...
-├── pages/        Home, Pesquisa, Sobre, NaoEncontrada
-├── services/     api.js (chamadas à API)
-├── contexts/     ThemeContext.jsx (tema claro/escuro)
-└── hooks/        useTheme, useBuscaArtigo
-```
+- `components`: peças que uso em várias telas (Button, Card, Input, NavBar, Footer...)
+- `pages`: uma por rota (Home, Pesquisa, Sobre)
+- `services`: o `api.js`, onde ficam as chamadas da API
+- `contexts`: o `ThemeContext`, do tema claro/escuro
+- `hooks`: `useTheme` e `useBuscaArtigo`
 
-## O que já funciona
+## O que já está pronto
 
-- React Router com `Layout` (NavBar, `Outlet` e Footer) e 3 páginas ligadas no menu
-- `api.js` com a função de fetch e o tratamento de erros (`response.ok` e 404)
-- `ThemeContext` com `Context API`: o botão da NavBar alterna entre claro e escuro, em todo o app, e a escolha fica salva no `localStorage`
-- Componentes base `Button` e `Card` estilizados com Tailwind
+- Rotas com o Layout (NavBar, Outlet e Footer) e as 3 páginas no menu
+- `api.js` com o fetch, já tratando 404 e outros erros
+- Tema claro/escuro com Context API. O botão fica na NavBar e a escolha é salva no `localStorage`
+- Button e Card com Tailwind
 
 ## Reflexão
 
 **Qual a importância de separar as páginas (`pages`) dos componentes reutilizáveis (`components`) e da lógica de API (`services`) em um projeto React que está crescendo?**
 
-Cada pasta tem uma responsabilidade. As páginas só montam a tela de uma rota, os componentes são peças que podem ser reaproveitadas em várias páginas (como o `Button` e o `Card`) e os serviços guardam a comunicação com a API. Com isso o código é mais fácil de achar, de reaproveitar e de testar. Se a API mudar de endereço, só o arquivo de serviço precisa ser alterado, e não cada página. Num projeto grande, misturar tudo no mesmo lugar deixa os arquivos enormes e difíceis de manter.
+Cada pasta cuida de uma coisa, então fica mais fácil achar o que preciso. As páginas só montam a tela, os componentes eu posso reaproveitar em várias páginas (como o Button e o Card) e os services concentram a parte da API. Se a API mudar, eu só mexo no arquivo de service, e não em todas as páginas. Se tudo ficasse junto, os arquivos iam ficar enormes e bagunçados conforme o projeto crescesse.
