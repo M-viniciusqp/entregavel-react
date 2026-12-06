@@ -27,7 +27,7 @@ function NavBar() {
           🤖 RoboWiki
         </Link>
 
-        <div className="flex items-center gap-2">
+        <div className="order-last ml-auto flex items-center gap-2 md:ml-0">
           <button
             onClick={alternarTema}
             className="rounded-md px-3 py-1 text-xl hover:bg-indigo-500"
@@ -48,7 +48,7 @@ function NavBar() {
 
         <ul
           className={clsx(
-            'absolute left-0 right-0 top-full flex-col gap-1 bg-indigo-600 p-4 dark:bg-indigo-900 md:static md:order-first md:ml-8 md:mr-auto md:flex md:flex-row md:bg-transparent md:p-0 md:dark:bg-transparent',
+            'absolute left-0 right-0 top-full flex-col gap-1 bg-indigo-600 p-4 dark:bg-indigo-900 md:static md:ml-8 md:mr-auto md:flex md:flex-row md:bg-transparent md:p-0 md:dark:bg-transparent',
             aberto ? 'flex' : 'hidden',
           )}
         >

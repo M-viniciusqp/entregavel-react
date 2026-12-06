@@ -12,9 +12,7 @@ function ArtigoCard({ artigo }) {
       <div className="p-6">
         <h2 className="text-3xl font-bold">{artigo.title}</h2>
         {artigo.description && (
-          <span className="mt-2 inline-block rounded-full bg-indigo-100 px-3 py-0.5 text-sm font-semibold text-indigo-700 dark:bg-indigo-900 dark:text-indigo-200">
-            {artigo.description}
-          </span>
+          <p className="mt-1 text-gray-500 dark:text-gray-400">{artigo.description}</p>
         )}
 
         <p className="mt-4 leading-relaxed text-gray-700 dark:text-gray-300">{artigo.extract}</p>
