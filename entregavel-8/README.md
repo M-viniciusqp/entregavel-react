@@ -6,7 +6,7 @@ O RoboWiki é um site para pesquisar assuntos de robótica (como Arduino, drones
 
 ## Acesso
 
-- **Site online:** _(o link do deploy na Vercel será colocado aqui)_
+- **Site online:** https://robowiki.vercel.app/
 - **Código:** https://github.com/M-viniciusqp/entregavel-react/tree/main/entregavel-8
 
 ## Prints
