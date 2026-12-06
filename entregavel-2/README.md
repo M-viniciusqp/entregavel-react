@@ -1,55 +1,21 @@
 # Entregável 2
 
-## Objetivo
-Criar uma biblioteca de componentes reutilizáveis em React, estilizados com Tailwind CSS e com variações visuais controladas por props.
+Biblioteca de componentes feita com React e Tailwind CSS, com variações visuais controladas por props.
 
-## Tecnologias utilizadas
+## O que fiz
 
-- React
-- JavaScript
-- JSX
-- Vite
-- Tailwind CSS (v3)
-- clsx
-- HTML5
+- Instalei o Tailwind (v3) junto com PostCSS e autoprefixer. No `tailwind.config.js`, o `content` aponta para o `index.html` e para a pasta `src`, e o `index.css` com as diretivas `@tailwind` é importado no `main.jsx`
+- `Button` com `variant` (primary, secondary, danger e outline) e `size`
+- `Badge` com `variant`
+- `Input` com label e mensagem de erro
+- `Card` da semana passada, refeito só com classes do Tailwind
+- `Alert` com as variantes success, error e warning
+- Escrevi as classes de cada variante por inteiro, dentro de objetos, e usei o `clsx` para juntar. Isso porque o Tailwind não reconhece classes montadas na hora, como `bg-${cor}-500`
 
-## Configuração do Tailwind
-
-O Tailwind foi instalado junto com `postcss` e `autoprefixer`. No `tailwind.config.js`, a diretiva `content` aponta para a pasta `src` (e para o `index.html`), para que o Tailwind gere apenas as classes que realmente são usadas:
-
-```js
-content: ['./index.html', './src/**/*.{js,jsx}'],
-```
-
-O arquivo `src/index.css` contém as diretivas `@tailwind base`, `@tailwind components` e `@tailwind utilities` e é importado no `main.jsx`.
-
-## Componentes desenvolvidos
-
-**Button:** botão com a prop `variant` (`primary`, `secondary`, `danger`, `outline`) e a prop `size` (`sm`, `md`, `lg`).
-**Badge:** etiqueta com a prop `variant` (`default`, `info`, `success`, `warning`, `danger`).
-**Input:** campo de texto com `label` e mensagem de erro opcional (prop `erro`). Repassa as demais props para o `<input>`.
-**Card:** componente da semana anterior, refatorado para usar classes do Tailwind em vez de arquivo CSS.
-**Alert:** aviso com a prop `variant` (`success`, `error`, `warning`) que muda as cores de fundo, texto e borda.
-**App:** página que reúne e demonstra todos os componentes.
-
-As classes de cada variante ficam escritas por completo em objetos (por exemplo `'bg-red-600 text-white'`) e são combinadas com o `clsx`. Isso é necessário porque o Tailwind não reconhece classes montadas dinamicamente, como `bg-${cor}-500`.
-
-## Reflexão — Tailwind CSS e CSS tradicional
+## Reflexão
 
 **Quais as vantagens e desvantagens de usar Tailwind CSS em vez de arquivos CSS tradicionais na componentização do React?**
 
-**Vantagens**
+Vantagens: o estilo fica dentro do próprio componente, então não preciso ficar trocando de arquivo nem inventar nome de classe. Também fica fácil mudar o visual com props, só escolhendo quais classes aplicar. O CSS final é pequeno, porque o Tailwind gera só o que foi usado, e os estilos de um componente não bagunçam os de outro.
 
-- A estilização fica no próprio componente, dentro do JSX. Não é preciso alternar entre arquivos `.js` e `.css` nem inventar nomes de classes.
-- Variações por props ficam simples: basta escolher quais classes aplicar de acordo com a prop (`variant`, `size`).
-- O CSS final é pequeno, pois o Tailwind gera apenas as classes que aparecem no código.
-- Não há conflito de estilos globais entre componentes, já que cada um usa classes utilitárias próprias.
-- O padrão de espaçamentos, cores e tamanhos mantém o visual consistente e acelera o desenvolvimento.
-
-**Desvantagens**
-
-- O JSX fica mais carregado, com muitas classes em uma única linha, o que pode prejudicar a leitura.
-- Existe uma curva de aprendizado para memorizar os nomes das classes utilitárias.
-- Classes dinâmicas precisam ser escritas por completo, o que exige organizar as variantes em objetos.
-- O estilo fica misturado com a estrutura do componente, o que vai contra a separação tradicional entre HTML e CSS.
-- Exige configuração inicial (PostCSS, `tailwind.config.js`) e dependência de uma ferramenta de build.
+Desvantagens: o JSX fica cheio de classes e pode ficar difícil de ler. Também é preciso decorar os nomes das classes, e as classes dinâmicas precisam ser escritas por inteiro. Por fim, mistura o estilo com a estrutura do componente e exige uma configuração inicial.

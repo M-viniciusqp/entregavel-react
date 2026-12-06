@@ -6,14 +6,14 @@ App com várias páginas feito com React, React Router e Tailwind CSS.
 
 - `/` - Home
 - `/produtos` - Listagem
-- `/item/:id` - Detalhes (usa `useParams` para pegar o id da URL)
+- `/item/:id` - Detalhes (uso o `useParams` para pegar o id da URL)
 
-## O que foi feito
+## O que fiz
 
-- `BrowserRouter`, `Routes` e `Route` para configurar as rotas
-- `Layout` com `Outlet`, para a NavBar e o rodapé aparecerem em todas as páginas
-- NavBar fixa e responsiva, com `NavLink` destacando a página atual
-- Página 404 para rotas que não existem
+- Configurei o `BrowserRouter`, o `Routes` e o `Route`
+- Criei um `Layout` com `Outlet`, para a NavBar e o rodapé aparecerem em todas as páginas
+- A NavBar é fixa e responsiva, e usa `NavLink` para destacar a página atual
+- Fiz uma página 404 para rotas que não existem
 
 As fotos dos produtos são do Wikimedia Commons.
 

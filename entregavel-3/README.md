@@ -1,52 +1,21 @@
 # Entregável 3
 
-## Objetivo
-Criar uma aplicação React interativa com estado, usando `useState`, para entender a re-renderização, a imutabilidade do estado e a reação a eventos do usuário.
+Uma loja de periféricos com carrinho de compras, feita para praticar `useState`. Usei React e Tailwind CSS.
 
-## Tecnologias utilizadas
+## O que fiz
 
-- React
-- JavaScript
-- JSX
-- Vite
-- Tailwind CSS (v3)
-- clsx
+- **Contador:** exemplo simples de `useState`, com botões de mais, menos e zerar
+- **Carrinho:** lista de produtos com botão de adicionar. Ao adicionar, o botão fica verde e mostra "Adicionado!" por um instante. O carrinho tem opção de remover itens e mostra o total
+- **Checkout:** formulário com nome e e-mail. Se o nome estiver vazio, o campo fica com borda vermelha e aparece uma mensagem de erro. Com tudo certo, a compra é finalizada e o carrinho esvazia
 
-## O que a aplicação faz
+Para adicionar usei o spread (`[...carrinho, novoItem]`), e para remover usei `filter`, sem nunca alterar o array original.
 
-**Contador (Parte 1):** exemplo simples de `useState`, com botões para aumentar, diminuir e zerar. A cada clique o React renderiza o componente de novo com o valor atualizado.
+As fotos dos produtos são do Wikimedia Commons: mouse, mousepad e monitor são de domínio público, a webcam é CC0, o teclado ("Mechanical Keyboard.jpg") é CC BY-SA 4.0 e o headset ("Logitech G35 side view.jpg") é CC BY-SA 3.0.
 
-**Carrinho de compras (Parte 2):** lista de produtos com botão "Adicionar". O carrinho é um estado do `App` e as funções `adicionar` e `remover` nunca alteram o array original:
-
-- adicionar item novo: `setCarrinho([...carrinho, { ...produto, quantidade: 1 }])`
-- adicionar item que já existe: `map` criando um objeto novo com `{ ...item, quantidade: item.quantidade + 1 }`
-- remover: `filter`
-
-O valor total é calculado com `reduce` a cada renderização. Ao clicar em "Adicionar", o botão fica verde e mostra "✓ Adicionado!" por cerca de 1 segundo.
-
-**Checkout (Parte 3):** formulário com nome e e-mail. Se o nome estiver vazio (ou o e-mail não tiver `@`), o campo ganha borda vermelha e uma mensagem de erro, usando classes do Tailwind. Com os dados válidos a compra é finalizada, o carrinho é esvaziado e aparece um alerta de sucesso.
-
-## Componentes
-
-- `Contador`
-- `ProdutoCard`
-- `Carrinho`
-- `Checkout`
-- `Button`, `Input` e `Alert` (reaproveitados do entregável 2)
-
-## Imagens
-
-As fotos dos produtos (pasta `public/produtos`) vêm do Wikimedia Commons:
-
-- `mouse.jpg`, `mousepad.jpg` e `monitor.jpg`: domínio público
-- `webcam.jpg`: CC0
-- `teclado.jpg`: "Mechanical Keyboard.jpg", licença CC BY-SA 4.0
-- `headset.jpg`: "Logitech G35 side view.jpg", licença CC BY-SA 3.0
-
-## Reflexão — Imutabilidade do estado
+## Reflexão
 
 **Por que não devemos mutar o estado diretamente (ex: `carrinho.push(item)`) e qual a importância do spread operator (`[...carrinho, item]`) no React?**
 
-O React decide se precisa renderizar o componente de novo comparando o valor antigo do estado com o novo. Para arrays e objetos, essa comparação é feita pela referência (o endereço na memória), e não pelo conteúdo. Quando fazemos `carrinho.push(item)`, o mesmo array é modificado e a referência continua igual. O React entende que nada mudou e a tela não é atualizada, mesmo que os dados tenham mudado. Além disso, alterar o estado fora da função atualizadora deixa o comportamento imprevisível e dificulta encontrar bugs.
+O React sabe que precisa atualizar a tela comparando o valor antigo do estado com o novo. Com arrays e objetos, essa comparação é feita pela referência, e não pelo conteúdo. Se eu uso `carrinho.push(item)`, o array continua sendo o mesmo, então o React acha que nada mudou e a tela não atualiza, mesmo com os dados diferentes.
 
-Com o spread operator, `[...carrinho, item]` cria um array novo, copiando os itens antigos e adicionando o novo no final. Como a referência é nova, o React percebe a mudança, renderiza o componente e a interface fica sincronizada com os dados. O mesmo vale para objetos (`{ ...item, quantidade: 2 }`) e para métodos como `map` e `filter`, que também devolvem uma cópia. Assim o estado anterior permanece intacto, o que deixa o código mais previsível e fácil de depurar.
+O spread `[...carrinho, item]` cria um array novo com os itens antigos e o novo no final. Como a referência é nova, o React percebe a mudança e renderiza de novo. O mesmo vale para objetos (`{ ...item, quantidade: 2 }`) e para `map` e `filter`, que também devolvem cópias. Além de funcionar, o estado antigo fica intacto, o que deixa o código mais previsível.
