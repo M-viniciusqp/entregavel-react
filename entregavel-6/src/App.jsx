@@ -1,67 +1,82 @@
 import { useState, useEffect, useRef } from 'react'
-import { buscarPokemon, NaoEncontradoError } from './services/pokeapi'
+import { buscarArtigo, NaoEncontradoError } from './services/wikipedia'
 import FormularioBusca from './components/FormularioBusca/FormularioBusca'
-import PokemonCard from './components/PokemonCard/PokemonCard'
+import ArtigoCard from './components/ArtigoCard/ArtigoCard'
 import Carregando from './components/Carregando/Carregando'
 import Mensagem from './components/Mensagem/Mensagem'
 
+const sugestoes = ['Robótica', 'Arduino', 'Drone', 'Inteligência artificial', 'Boston Dynamics']
+
 function App() {
-  const [pokemon, setPokemon] = useState(null)
+  const [artigo, setArtigo] = useState(null)
   // status: 'vazio' | 'carregando' | 'sucesso' | 'erro' | 'naoEncontrado'
   const [status, setStatus] = useState('carregando')
-  const [ultimaBusca, setUltimaBusca] = useState('pikachu')
+  const [ultimaBusca, setUltimaBusca] = useState('Robótica')
   // guarda o número da busca mais recente, para ignorar respostas antigas que chegam atrasadas
   const buscaAtual = useRef(0)
 
-  async function buscar(nome) {
-    const termo = nome.trim().toLowerCase()
+  async function buscar(termo) {
+    const texto = termo.trim()
     const numero = ++buscaAtual.current
 
-    setUltimaBusca(termo)
+    setUltimaBusca(texto)
     setStatus('carregando')
 
     try {
-      const dados = await buscarPokemon(termo)
+      const dados = await buscarArtigo(texto)
       if (numero !== buscaAtual.current) return
-      setPokemon(dados)
+      setArtigo(dados)
       setStatus('sucesso')
     } catch (erro) {
       if (numero !== buscaAtual.current) return
-      setPokemon(null)
+      setArtigo(null)
       setStatus(erro instanceof NaoEncontradoError ? 'naoEncontrado' : 'erro')
     }
   }
 
-  // Ao abrir a página, carrega um Pokémon inicial
+  // Ao abrir a página, carrega um tema inicial
   useEffect(() => {
-    buscar('pikachu')
+    buscar('Robótica')
   }, [])
 
   function limpar() {
     buscaAtual.current++
-    setPokemon(null)
+    setArtigo(null)
     setStatus('vazio')
   }
 
   return (
     <>
       <header className="bg-indigo-600 py-6 text-center text-white">
-        <h1 className="text-3xl font-bold">Buscador de Pokémon</h1>
-        <p className="mt-1 text-indigo-100">Dados da PokeAPI</p>
+        <h1 className="text-3xl font-bold">Buscador de Robótica</h1>
+        <p className="mt-1 text-indigo-100">Artigos da Wikipédia sobre robôs e tecnologia</p>
       </header>
 
       <main className="mx-auto max-w-xl space-y-6 px-4 py-8">
         <FormularioBusca onBuscar={buscar} carregando={status === 'carregando'} />
 
+        <div className="flex flex-wrap gap-2">
+          {sugestoes.map((sugestao) => (
+            <button
+              key={sugestao}
+              onClick={() => buscar(sugestao)}
+              disabled={status === 'carregando'}
+              className="rounded-full border border-indigo-300 bg-white px-3 py-1 text-sm text-indigo-700 hover:bg-indigo-50 disabled:opacity-50"
+            >
+              {sugestao}
+            </button>
+          ))}
+        </div>
+
         {status === 'carregando' && <Carregando />}
 
-        {status === 'sucesso' && <PokemonCard pokemon={pokemon} />}
+        {status === 'sucesso' && <ArtigoCard artigo={artigo} />}
 
         {status === 'naoEncontrado' && (
           <Mensagem
             emoji="🔍"
-            titulo="Pokémon não encontrado"
-            texto={`Não achamos nenhum Pokémon chamado "${ultimaBusca}". Confira o nome e tente de novo.`}
+            titulo="Nada encontrado"
+            texto={`Não achamos nenhum artigo para "${ultimaBusca}". Confira a escrita e tente de novo.`}
             botao="Limpar"
             onClick={limpar}
             variante="secondary"
@@ -81,9 +96,9 @@ function App() {
 
         {status === 'vazio' && (
           <Mensagem
-            emoji="👋"
-            titulo="Busque um Pokémon"
-            texto="Digite o nome ou o número de um Pokémon acima."
+            emoji="🤖"
+            titulo="Busque um tema"
+            texto="Digite um assunto de robótica acima, ou escolha uma das sugestões."
           />
         )}
       </main>

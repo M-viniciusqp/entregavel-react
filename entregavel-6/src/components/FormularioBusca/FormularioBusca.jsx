@@ -16,10 +16,10 @@ function FormularioBusca({ onBuscar, carregando }) {
       <div className="flex-1">
         <Input
           id="busca"
-          placeholder="Nome ou número (ex: pikachu, 25)"
+          placeholder="Ex: Arduino, drone, Boston Dynamics"
           value={texto}
           onChange={(e) => setTexto(e.target.value)}
-          aria-label="Buscar Pokémon"
+          aria-label="Buscar tema de robótica"
         />
       </div>
       <Button type="submit" disabled={carregando || texto.trim() === ''}>

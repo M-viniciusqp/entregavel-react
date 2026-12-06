@@ -1,13 +1,13 @@
 # Entregável 6
 
-Buscador de Pokémon feito com React e Tailwind CSS, consumindo a [PokeAPI](https://pokeapi.co/).
+Buscador de temas de robótica feito com React e Tailwind CSS, consumindo a API da [Wikipédia](https://pt.wikipedia.org/api/rest_v1/) (sem chave de acesso).
 
 ## O que foi feito
 
-- Função assíncrona com `async/await` (`src/services/pokeapi.js`), chamada dentro de um `useEffect` para carregar o Pikachu quando a página abre
-- Formulário de busca: a chamada da API fica na função do submit
-- Quatro estados na tela: carregando (spinner), sucesso (card do Pokémon), erro (falha de conexão ou erro do servidor) e não encontrado
-- Quando a API responde 404, aparece uma mensagem amigável com o botão "Limpar" para resetar a busca
+- Funções assíncronas com `async/await` (`src/services/wikipedia.js`), chamadas dentro de um `useEffect` para carregar o tema "Robótica" quando a página abre
+- Formulário de busca: a chamada da API fica na função do submit (também tem botões de sugestão, como Arduino e Drone)
+- Quatro estados na tela: carregando (spinner), sucesso (card com imagem, descrição e resumo do artigo), erro (falha de conexão ou erro do servidor) e não encontrado
+- Quando a busca não acha nada, aparece uma mensagem amigável com o botão "Limpar" para resetar a busca
 
 ## Reflexão
 
