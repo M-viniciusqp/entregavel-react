@@ -8,7 +8,7 @@ Repositório com os entregáveis da disciplina, cada um em sua própria pasta.
 | [entregavel-2](./entregavel-2) | Biblioteca de componentes com Tailwind CSS |
 | [entregavel-3](./entregavel-3) | Interatividade e useState (carrinho de compras) |
 | [entregavel-4](./entregavel-4) | Lifting State Up e useEffect (gerenciador de tarefas) |
-| entregavel-5 | em breve |
+| [entregavel-5](./entregavel-5) | React Router (app multi-páginas) |
 | entregavel-6 | em breve |
 | entregavel-7 | em breve |
 | entregavel-8 | em breve |
