@@ -13,9 +13,9 @@ O RoboWiki é um site para pesquisar assuntos de robótica (como Arduino, drones
 
 ### Desktop
 
-![Home no desktop](docs/desktop-home.jpg)
+![Home no desktop](docs/desktop-home.png)
 
-![Pesquisa no desktop, com tema escuro](docs/desktop-pesquisa-escuro.jpg)
+![Pesquisa no desktop](docs/desktop-pesquisa.png)
 
 ### Mobile
 
