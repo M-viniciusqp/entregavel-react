@@ -51,7 +51,6 @@ function Pesquisa() {
 
       {status === 'naoEncontrado' && (
         <Mensagem
-          emoji="🔍"
           titulo="Nada encontrado"
           texto={`Não achamos nenhum artigo para "${termo}". Confira a escrita e tente de novo.`}
           botao="Limpar"
@@ -62,7 +61,6 @@ function Pesquisa() {
 
       {status === 'erro' && (
         <Mensagem
-          emoji="⚠️"
           titulo="Algo deu errado"
           texto="Não foi possível falar com a API. Verifique sua conexão e tente novamente."
           botao="Tentar de novo"
@@ -73,7 +71,6 @@ function Pesquisa() {
 
       {status === 'vazio' && (
         <Mensagem
-          emoji="🤖"
           titulo="Busque um tema"
           texto="Digite um assunto de robótica acima para ver o resumo."
         />

@@ -24,25 +24,24 @@ function NavBar() {
     <nav className="fixed left-0 right-0 top-0 z-10 bg-indigo-600 shadow dark:bg-indigo-900">
       <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
         <Link to="/" className="text-xl font-bold text-white">
-          🤖 RoboWiki
+          RoboWiki
         </Link>
 
         <div className="order-last ml-auto flex items-center gap-2 md:ml-0">
           <button
             onClick={alternarTema}
-            className="rounded-md px-3 py-1 text-xl hover:bg-indigo-500"
+            className="rounded-md border border-indigo-300 px-3 py-1 text-sm text-indigo-100 hover:bg-indigo-500"
             aria-label="Alternar tema claro/escuro"
-            title="Alternar tema"
           >
-            {tema === 'dark' ? '☀️' : '🌙'}
+            {tema === 'dark' ? 'Tema claro' : 'Tema escuro'}
           </button>
 
           <button
-            className="rounded-md px-3 py-1 text-2xl text-white md:hidden"
+            className="rounded-md px-3 py-1 text-sm font-medium text-white hover:bg-indigo-500 md:hidden"
             onClick={() => setAberto(!aberto)}
             aria-label="Abrir menu"
           >
-            {aberto ? '✕' : '☰'}
+            {aberto ? 'Fechar' : 'Menu'}
           </button>
         </div>
 
