@@ -11,6 +11,6 @@ Repositório com os entregáveis da disciplina, cada um em sua própria pasta.
 | [entregavel-5](./entregavel-5) | React Router (app multi-páginas) |
 | [entregavel-6](./entregavel-6) | Consumo de API (buscador de robótica) |
 | [entregavel-7](./entregavel-7) | RoboWiki - entrega parcial do projeto final |
-| entregavel-8 | em breve |
+| [entregavel-8](./entregavel-8) | RoboWiki - projeto final (deploy) |
 
 Cada pasta tem seu próprio README com as instruções para executar.
