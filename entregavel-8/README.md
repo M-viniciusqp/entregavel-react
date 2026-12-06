@@ -1,4 +1,4 @@
-# RoboWiki
+﻿# RoboWiki
 
 Projeto final do curso de Desenvolvimento de Interfaces Dinâmicas e Reativas.
 
@@ -19,7 +19,7 @@ O RoboWiki é um site para pesquisar assuntos de robótica (como Arduino, drones
 
 ### Mobile
 
-<img src="docs/mobile-home.jpg" alt="Home no celular" width="260"> <img src="docs/mobile-pesquisa.jpg" alt="Pesquisa no celular" width="260">
+<img src="docs/celular-home.jpg" alt="Home no celular" width="260"> <img src="docs/celular-pesquisa.jpg" alt="Pesquisa no celular" width="260">
 
 ## O que dá para fazer
 
