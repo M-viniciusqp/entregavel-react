@@ -1,6 +1,5 @@
-import { createContext, useState, useEffect } from 'react'
-
-export const ThemeContext = createContext(null)
+import { useState, useEffect } from 'react'
+import { ThemeContext } from './themeContext'
 
 // Lê o tema salvo. Se não houver, usa a preferência do sistema.
 function temaInicial() {

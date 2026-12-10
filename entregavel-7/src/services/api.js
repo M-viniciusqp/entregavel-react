@@ -1,23 +1,16 @@
-const API_BUSCA = 'https://pt.wikipedia.org/w/rest.php/v1/search/page'
-const API_RESUMO = 'https://pt.wikipedia.org/api/rest_v1/page/summary'
+const USUARIO = 'M-viniciusqp'
 
-// Erro usado quando a busca não encontra nenhum artigo
-export class NaoEncontradoError extends Error {}
+export const PERFIL_GITHUB = `https://github.com/${USUARIO}`
 
-async function pegarJson(url) {
-  const resposta = await fetch(url)
+// Busca meus repositórios públicos na API do GitHub, do mais recente para o mais antigo
+export async function buscarRepositorios() {
+  const resposta = await fetch(
+    `https://api.github.com/users/${USUARIO}/repos?sort=updated&per_page=100`,
+  )
 
-  // fetch só rejeita em falha de rede; erros HTTP (404, 500) precisam ser checados aqui
-  if (resposta.status === 404) throw new NaoEncontradoError('Não encontrado')
+  // fetch só rejeita em falha de rede; erros HTTP precisam ser checados aqui
   if (!resposta.ok) throw new Error(`Erro HTTP ${resposta.status}`)
 
-  return resposta.json()
-}
-
-// Procura o artigo que melhor combina com o termo e devolve o resumo dele
-export async function buscarArtigo(termo) {
-  const busca = await pegarJson(`${API_BUSCA}?limit=1&q=${encodeURIComponent(termo)}`)
-  if (busca.pages.length === 0) throw new NaoEncontradoError('Nenhum resultado')
-
-  return pegarJson(`${API_RESUMO}/${encodeURIComponent(busca.pages[0].key)}`)
+  const repositorios = await resposta.json()
+  return repositorios.filter((repo) => !repo.fork)
 }

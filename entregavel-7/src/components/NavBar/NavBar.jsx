@@ -5,7 +5,7 @@ import { useTheme } from '../../hooks/useTheme'
 
 const links = [
   { to: '/', texto: 'Home' },
-  { to: '/pesquisa', texto: 'Pesquisa' },
+  { to: '/projetos', texto: 'Projetos' },
   { to: '/sobre', texto: 'Sobre' },
 ]
 
@@ -24,7 +24,7 @@ function NavBar() {
     <nav className="fixed left-0 right-0 top-0 z-10 bg-indigo-600 shadow dark:bg-indigo-900">
       <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
         <Link to="/" className="text-xl font-bold text-white">
-          RoboWiki
+          Marcus Vinicius
         </Link>
 
         <div className="order-last ml-auto flex items-center gap-2 md:ml-0">
