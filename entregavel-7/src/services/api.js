@@ -12,5 +12,6 @@ export async function buscarRepositorios() {
   if (!resposta.ok) throw new Error(`Erro HTTP ${resposta.status}`)
 
   const repositorios = await resposta.json()
-  return repositorios.filter((repo) => !repo.fork)
+  // deixa de fora os forks e os projetos "agata"
+  return repositorios.filter((repo) => !repo.fork && !repo.name.toLowerCase().includes('agata'))
 }

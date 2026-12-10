@@ -45,16 +45,13 @@ function Projetos() {
                 <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">{repo.language}</p>
               )}
 
-              <div className="mt-auto flex gap-4 pt-4">
-                <a href={repo.html_url} target="_blank" rel="noreferrer" className={classeLink}>
-                  Código
-                </a>
-                {repo.homepage && (
+              {repo.homepage && (
+                <div className="mt-auto pt-4">
                   <a href={repo.homepage} target="_blank" rel="noreferrer" className={classeLink}>
                     Ver site
                   </a>
-                )}
-              </div>
+                </div>
+              )}
             </Card>
           ))}
         </div>
